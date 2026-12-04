@@ -161,7 +161,8 @@ try:
         (out/'minimize-active').touch()
         wait(iconic);still_running();restore()
         for i in range(3):
-            subprocess.run(['xdotool','key','--clearmodifiers','alt+F4'],check=True)
+            subprocess.run(['xdotool','windowactivate','--sync',xid],check=True)
+            subprocess.run(['xdotool','key','--clearmodifiers','--delay','150','alt+F4'],check=True)
             wait(iconic);still_running()
             if i<2:restore()
         linux_receipt=dict(xid=xid,window_pid=second.pid,first_close_iconic=True,
