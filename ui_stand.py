@@ -64,11 +64,11 @@ rid='23341234abcd1234'
 folder=back.places(cfgpath,rid)['payload']
 folder.mkdir(parents=True,exist_ok=True)
 archive=folder/'payload.zip'
-payload=carry_payload.create(archive,{n:remote/n for n in ('data','code','app','base')},metadata={'version':'3.0.0','config':cfg,'git':[]})
+payload=carry_payload.create(archive,{n:remote/n for n in ('data','code','app','base')},metadata={'version':'3.1.0','config':cfg,'git':[]})
 deploy={'directory':'/srv/helene-qa','project':'helene','container':'helene','port':8094}
 raw={'host':'localhost','port':22,'login':'qa','deployment':deploy}
-row={'id':'1'*24,'phase':'ready','archive_sha':'cd'*32,'destination':['localhost',22,'qa'],'fingerprint':'SHA256:fixture','version':'3.0.0','deployment':deploy,
-     'return':{'phase':'downloaded','id':rid,'projects':[],'remote':{'sha256':payload['sha256'],'bytes':archive.stat().st_size,'version':'3.0.0','archive':'/srv/snapshot.zip','exclusions':[]}}}
+row={'id':'1'*24,'phase':'ready','archive_sha':'cd'*32,'destination':['localhost',22,'qa'],'fingerprint':'SHA256:fixture','version':'3.1.0','deployment':deploy,
+     'return':{'phase':'downloaded','id':rid,'projects':[],'remote':{'sha256':payload['sha256'],'bytes':archive.stat().st_size,'version':'3.1.0','archive':'/srv/snapshot.zip','exclusions':[]}}}
 dump(d/'primary-data/memory/.state/server-transfer.json',row)
 from localharness import session_host
 windows=[]

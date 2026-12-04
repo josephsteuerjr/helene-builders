@@ -1,7 +1,7 @@
-name: Released profile windows
+name: Hélène 3.1.0 native package acceptance
 on:
   push:
-    branches: ['codex/h300-final-native-2411']
+    branches: ['codex/h310-native-0412']
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(contains(github.event.head_commit.message, '[linux]') && '[{"target":"debian","runner":"ubuntu-24.04","asset":"Helene-3.0.0-linux-x86_64.zip"},{"target":"fedora","runner":"ubuntu-24.04","asset":"Helene-3.0.0-fedora-x86_64.zip"}]' || contains(github.event.head_commit.message, '[arm]') && '[{"target":"server-arm","runner":"ubuntu-24.04-arm","asset":"Helene-3.0.0-server-linux-arm64.zip"}]' || '[{"target":"windows","runner":"windows-2025","asset":"Helene-3.0.0.zip"},{"target":"mac-arm","runner":"macos-15","asset":"Helene-3.0.0-macos-arm64.zip"},{"target":"mac-intel","runner":"macos-26-intel","asset":"Helene-3.0.0-macos-x86_64.zip"},{"target":"debian","runner":"ubuntu-24.04","asset":"Helene-3.0.0-linux-x86_64.zip"},{"target":"fedora","runner":"ubuntu-24.04","asset":"Helene-3.0.0-fedora-x86_64.zip"},{"target":"server-arm","runner":"ubuntu-24.04-arm","asset":"Helene-3.0.0-server-linux-arm64.zip"}]') }}
+        include: ${{ fromJSON(contains(github.event.head_commit.message, '[linux]') && '[{"target":"debian","runner":"ubuntu-24.04","asset":"Helene-3.1.0-linux-x86_64.zip"},{"target":"fedora","runner":"ubuntu-24.04","asset":"Helene-3.1.0-fedora-x86_64.zip"}]' || contains(github.event.head_commit.message, '[arm]') && '[{"target":"server-arm","runner":"ubuntu-24.04-arm","asset":"Helene-3.1.0-server-linux-arm64.zip"}]' || '[{"target":"windows","runner":"windows-2025","asset":"Helene-3.1.0.zip"},{"target":"mac-arm","runner":"macos-15","asset":"Helene-3.1.0-macos-arm64.zip"},{"target":"mac-intel","runner":"macos-26-intel","asset":"Helene-3.1.0-macos-x86_64.zip"},{"target":"debian","runner":"ubuntu-24.04","asset":"Helene-3.1.0-linux-x86_64.zip"},{"target":"fedora","runner":"ubuntu-24.04","asset":"Helene-3.1.0-fedora-x86_64.zip"},{"target":"server-arm","runner":"ubuntu-24.04-arm","asset":"Helene-3.1.0-server-linux-arm64.zip"}]') }}
     runs-on: ${{ matrix.runner }}
     name: ${{ matrix.target }}
     timeout-minutes: 28
@@ -36,10 +36,10 @@ jobs:
           esac
           artifact=helene-$slug
           for attempt in $(seq 1 80); do
-            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/45305262981/artifacts" --jq '.artifacts[].name' | grep -Fxq "$artifact"; then break; fi
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/47261526297/artifacts" --jq '.artifacts[].name' | grep -Fxq "$artifact"; then break; fi
             sleep 10
           done
-          gh run download 45305262981 --repo "$GITHUB_REPOSITORY" --name "$artifact" --dir stand/artifact
+          gh run download 47261526297 --repo "$GITHUB_REPOSITORY" --name "$artifact" --dir stand/artifact
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Native window
