@@ -36,7 +36,7 @@ jobs:
           esac
           artifact=helene-$slug
           for attempt in $(seq 1 80); do
-            if gh run download 47687561450 --repo "$GITHUB_REPOSITORY" --name "$artifact" --dir "stand/attempt-$attempt"; then
+            if gh run download 47691647484 --repo "$GITHUB_REPOSITORY" --name "$artifact" --dir "stand/attempt-$attempt"; then
               mv "stand/attempt-$attempt" stand/artifact
               break
             fi
