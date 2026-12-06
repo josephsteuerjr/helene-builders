@@ -7,7 +7,7 @@ names={'windows':'','mac-arm':'-macos-arm64','mac-intel':'-macos-x86_64','debian
 name='Helene-3.1.1'+names[target]+'.zip'
 receipt, = [r for r in (D/'artifact').glob('*.json') if not r.stem.endswith('-native')]
 record=json.loads(receipt.read_bytes())
-assert record['asset']==name and record['source_commit']=='d57188884f28ebc944b3b36a9fd27d6f63897dc8'
+assert record['asset']==name and record['source_commit']=='4285d080504e0f87decac675be5eb0f3eda336d3'
 digest=record['sha256']
 archive=receipt.parent/name
 with archive.open('rb') as f:
