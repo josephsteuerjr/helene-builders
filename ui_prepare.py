@@ -4,7 +4,7 @@ import json, shutil, zipfile, hashlib, sys, os, platform
 D=Path(__file__).resolve().parent
 target=sys.argv[1]
 names={'windows':'','mac-arm':'-macos-arm64','mac-intel':'-macos-x86_64','debian':'-linux-x86_64','fedora':'-fedora-x86_64','server-arm':'-server-linux-arm64'}
-name='Helene-3.2.0'+names[target]+'.zip'
+name='Helene-3.3.0'+names[target]+'.zip'
 receipt, = [r for r in (D/'artifact').glob('*.json') if not r.stem.endswith('-native')]
 record=json.loads(receipt.read_bytes())
 assert record['asset']==name and record['source_commit']=='9edd4353fc948e79756e2ba635697139432aff3f'

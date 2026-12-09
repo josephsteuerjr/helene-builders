@@ -61,7 +61,7 @@ try:
     print('native image',sp.check_output(['docker','image','inspect','nativearm-helene','--format','{{.Architecture}}'],text=True).strip(),flush=True)
     first=wait(alive)
     state=api('state');who=state['desk']['version']
-    assert who=='3.2.0' and state['runner']['alive'] and ctl('status')['stopped'] is False, (who,state['level'])
+    assert who=='3.3.0' and state['runner']['alive'] and ctl('status')['stopped'] is False, (who,state['level'])
     api('panic',{});wait(stopped_channel)
     sp.run(['docker','restart','nativearm'],check=True,stdout=sp.DEVNULL)
     assert wait(stopped_channel)
